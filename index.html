@@ -400,7 +400,7 @@ board.addEventListener('pointerdown', e => {
   P.lit = (shut ? (flagMode ? [] : [i]) : around(i)).filter(j => G.st[j] === 0 || G.st[j] === 3);
   P.lit.forEach(j => cells[j].classList.add('p'));
   if (!flagMode || !shut) face('oh');
-  if (shut) P.timer = setTimeout(() => { release(); act(mark, i); }, HOLD); // appui long = drapeau
+  if (shut) P.timer = setTimeout(() => { release(); act(flagMode ? dig : mark, i); }, HOLD); // appui long = l'autre outil
 });
 addEventListener('pointermove', e => { if (P && Math.hypot(e.clientX - P.x, e.clientY - P.y) > 12) release(); });
 addEventListener('pointerup', e => {
@@ -447,7 +447,7 @@ function ownDialog() {
   $('body').oninput = sync; sync();
 }
 const help = () => dialog('Aide', `<p>Ouvre toutes les cases sans mine. Un chiffre indique combien de mines touchent sa case, diagonales comprises.</p>
-  <ul><li><b>Toucher</b> une case : la creuser.</li><li><b>Appui long</b> : poser ou enlever un drapeau. Le bouton Drapeau fait la même chose d’un simple toucher.</li>
+  <ul><li><b>Toucher</b> une case : la creuser.</li><li><b>Appui long</b> : poser ou enlever un drapeau. </li><li><b>Bouton Drapeau</b> : c’est l’inverse. Toucher pose un drapeau, l’appui long creuse.</li>
   <li><b>Toucher un chiffre</b> dont tous les drapeaux sont posés : ouvrir les cases autour.</li><li><b>Toucher le visage</b> : nouvelle partie.</li>
   <li><b>Grandes grilles</b> : glisse pour te déplacer, pince ou touche + et − pour changer la taille.</li></ul>
   <p>La première case creusée n’est jamais une mine, et la logique suffit toujours : tu n’as jamais besoin de deviner. En fin de partie, pense à regarder le compteur de mines.</p><div class="row"><button class="up" data-a="close">OK</button></div>`);
